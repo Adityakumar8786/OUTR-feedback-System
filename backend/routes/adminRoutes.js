@@ -1,7 +1,6 @@
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
-const path = require('path');
 const { verifyToken, requireRole } = require('../middleware/auth');
 const {
   getDepartments, createDepartment, updateDepartment, deleteDepartment,
@@ -10,7 +9,8 @@ const {
   getTeachers, createTeacher, updateTeacher, deleteTeacher,
   getAssignments, createAssignment, deleteAssignment,
   getFeedbackWindows, createFeedbackWindow, toggleFeedbackWindow,
-  getAdminReport, bulkUploadStudents, getAllStudents
+  getAdminReport,
+  getAllStudents, createStudent, updateStudent, deleteStudent, resetStudentPassword, bulkUploadStudents
 } = require('../controllers/adminController');
 
 const upload = multer({ dest: 'uploads/' });
@@ -46,7 +46,12 @@ router.post('/feedback-windows', createFeedbackWindow);
 router.patch('/feedback-windows/:id/toggle', toggleFeedbackWindow);
 
 router.get('/report', getAdminReport);
+
 router.get('/students', getAllStudents);
+router.post('/students', createStudent);
+router.put('/students/:id', updateStudent);
+router.delete('/students/:id', deleteStudent);
+router.patch('/students/:id/reset-password', resetStudentPassword);
 router.post('/students/bulk-upload', upload.single('file'), bulkUploadStudents);
 
 module.exports = router;
