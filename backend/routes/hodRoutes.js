@@ -5,9 +5,9 @@ const { getDepartmentStats, getTeacherPerformance, getSubjectWiseReport, getDeta
 
 router.use(verifyToken, requireRole('hod'));
 
-router.get('/stats', getDepartmentStats);
-router.get('/teachers', getTeacherPerformance);
-router.get('/subjects', getSubjectWiseReport);
+router.get('/stats',              getDepartmentStats);
+router.get('/teachers',           getTeacherPerformance);
+router.get('/subjects',           getSubjectWiseReport);
 router.get('/teachers/:teacher_id', getDetailedTeacherReport);
 
 module.exports = router;

@@ -5,7 +5,7 @@ const { getStudentProfile, getStudentSubjects, submitFeedback } = require('../co
 
 router.use(verifyToken, requireRole('student'));
 
-router.get('/profile', getStudentProfile);
+router.get('/profile',  getStudentProfile);
 router.get('/subjects', getStudentSubjects);
 router.post('/feedback', submitFeedback);
 
