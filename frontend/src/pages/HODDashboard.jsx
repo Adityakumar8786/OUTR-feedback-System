@@ -135,7 +135,7 @@ export default function HODDashboard() {
               <div style={{ display:'grid', gap:12 }}>
                 {[...teachers].sort((a,b) => (b.avg_rating||0)-(a.avg_rating||0)).map((t, i) => (
                   <div key={i} style={{
-                    display:'flex', alignItems:'center', gap:16, padding:'16px 18px',
+                    display:'flex', alignItems:'center', padding:'16px 18px',
                     border:'1px solid var(--border)', borderRadius:12,
                     background: i === 0 ? '#fffbeb' : i === 1 ? '#f8faff' : 'var(--surface)',
                     borderLeft:`4px solid ${i===0?'#b5742a':i===1?'#9db5d8':i===2?'#c8a060':'var(--border)'}`,
