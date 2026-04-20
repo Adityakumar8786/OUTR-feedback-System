@@ -431,3 +431,68 @@ module.exports = {
   getFeedbackWindows, createFeedbackWindow, toggleFeedbackWindow,
   getAdminReport
 };
+
+// ─── HOD MANAGEMENT ─────────────────────────────────────────
+const getAllHODs = async (req, res) => {
+  try {
+    const [rows] = await db.query(`
+      SELECT u.id, u.name, u.email, u.is_active, u.department_id,
+             d.name AS department_name
+      FROM users u
+      LEFT JOIN departments d ON u.department_id = d.id
+      WHERE u.role = 'hod'
+      ORDER BY u.name`);
+    res.json(rows);
+  } catch (err) {
+    console.error('[ADMIN] getAllHODs:', err.message);
+    res.status(500).json({ message: 'Failed to get HODs', error: err.message });
+  }
+};
+
+const createHOD = async (req, res) => {
+  const { name, email, password, department_id } = req.body;
+  if (!name || !email || !password || !department_id)
+    return res.status(400).json({ message: 'Name, email, password and department are required' });
+  try {
+    const [ex] = await db.query('SELECT id FROM users WHERE email = ?', [email]);
+    if (ex.length > 0) return res.status(409).json({ message: 'Email already registered' });
+    const hashed = await bcrypt.hash(password, 10);
+    await db.query(
+      'INSERT INTO users (name, email, password, role, department_id) VALUES (?, ?, ?, ?, ?)',
+      [name, email, hashed, 'hod', department_id]
+    );
+    res.status(201).json({ message: 'HOD created successfully' });
+  } catch (err) {
+    console.error('[ADMIN] createHOD:', err.message);
+    res.status(500).json({ message: 'Failed to create HOD', error: err.message });
+  }
+};
+
+const updateHOD = async (req, res) => {
+  const { name, department_id } = req.body;
+  try {
+    await db.query(
+      'UPDATE users SET name = ?, department_id = ? WHERE id = ? AND role = ?',
+      [name, department_id, req.params.id, 'hod']
+    );
+    res.json({ message: 'HOD updated' });
+  } catch (err) {
+    res.status(500).json({ message: 'Failed to update HOD', error: err.message });
+  }
+};
+
+const deleteHOD = async (req, res) => {
+  try {
+    const [rows] = await db.query('SELECT id FROM users WHERE id = ? AND role = ?', [req.params.id, 'hod']);
+    if (!rows.length) return res.status(404).json({ message: 'HOD not found' });
+    await db.query('DELETE FROM users WHERE id = ?', [req.params.id]);
+    res.json({ message: 'HOD deleted' });
+  } catch (err) {
+    res.status(500).json({ message: 'Failed to delete HOD', error: err.message });
+  }
+};
+
+module.exports.getAllHODs = getAllHODs;
+module.exports.createHOD = createHOD;
+module.exports.updateHOD = updateHOD;
+module.exports.deleteHOD = deleteHOD;

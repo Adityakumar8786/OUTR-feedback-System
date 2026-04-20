@@ -1,6 +1,4 @@
 
-
-
 CREATE DATABASE IF NOT EXISTS outr_feedback;
 USE outr_feedback;
 
@@ -133,12 +131,7 @@ CREATE TABLE feedback (
   FOREIGN KEY (window_id)     REFERENCES feedback_window(id)  ON DELETE CASCADE
 );
 
--- =====================================================
---  Seed: Default Admin Account
---  Email    : admin@outr.ac.in
---  Password : Admin@123
---  Hash below is bcrypt of "Admin@123" with 10 rounds
--- =====================================================
+
 INSERT INTO users (name, email, password, role)
 VALUES (
   'System Administrator',
@@ -147,7 +140,7 @@ VALUES (
   'admin'
 );
 
--- Verify seed
+
 SELECT id, name, email, role FROM users WHERE role = 'admin';
 
 SELECT 'Schema created successfully!' AS Status;
